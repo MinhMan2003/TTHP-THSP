@@ -1,0 +1,177 @@
+        .preferences-controls-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: nowrap;
+        }
+
+        .preferences-form--toggle {
+            position: relative;
+        }
+
+        .preferences-chip {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(47, 128, 195, 0.12);
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--content-text);
+            box-shadow: 0 10px 18px rgba(57, 102, 143, 0.06);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .preferences-chip:hover {
+            transform: translateY(-1px);
+            border-color: rgba(47, 128, 195, 0.24);
+            box-shadow: 0 14px 24px rgba(57, 102, 143, 0.1);
+        }
+
+        .preferences-chip:focus-visible {
+            outline: none;
+            border-color: rgba(47, 128, 195, 0.3);
+            box-shadow: 0 0 0 3px rgba(47, 128, 195, 0.12);
+        }
+
+        .preferences-chip--locale {
+            gap: 0.5rem;
+            width: auto;
+            min-width: 4.75rem;
+            height: 2.55rem;
+            padding: 0 0.92rem;
+            border-radius: 16px;
+        }
+
+        .preferences-chip--theme {
+            width: 2.7rem;
+            min-width: 2.7rem;
+            height: 2.7rem;
+            padding: 0;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .preferences-chip__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.2rem;
+            height: 1.2rem;
+            color: #6b7f96;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+
+        .preferences-chip__text {
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0.04em;
+            color: #2f5f92;
+        }
+
+        .preferences-chip__glow {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at 30% 25%, rgba(255, 200, 82, 0.28), transparent 42%), linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(242, 247, 252, 0.84) 100%);
+            transition: opacity 0.26s ease, transform 0.26s ease;
+        }
+
+        .preferences-theme-stack {
+            position: relative;
+            z-index: 1;
+            width: 1.3rem;
+            height: 1.3rem;
+        }
+
+        .preferences-theme-icon {
+            position: absolute;
+            inset: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.02rem;
+            line-height: 1;
+            transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.26s ease, color 0.26s ease;
+        }
+
+        .preferences-theme-icon--sun {
+            color: #e0a100;
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+        }
+
+        .preferences-theme-icon--moon {
+            color: #6a7890;
+            transform: scale(0.45) rotate(-120deg);
+            opacity: 0;
+        }
+
+        html[data-theme='dark'] .preferences-chip {
+            background: linear-gradient(180deg, rgba(18, 33, 49, 0.98) 0%, rgba(11, 24, 36, 0.98) 100%);
+            border-color: rgba(123, 164, 198, 0.16);
+            box-shadow: var(--shadow-soft);
+        }
+
+        html[data-theme='dark'] .preferences-chip__icon,
+        html[data-theme='dark'] .preferences-chip__text {
+            color: #e4eef8;
+        }
+
+        html[data-theme='dark'] .preferences-chip__glow {
+            background: radial-gradient(circle at 65% 25%, rgba(122, 170, 219, 0.26), transparent 44%), linear-gradient(180deg, rgba(21, 38, 55, 0.96) 0%, rgba(11, 24, 36, 0.94) 100%);
+        }
+
+        html[data-theme='dark'] .preferences-theme-icon--sun {
+            transform: scale(0.48) rotate(120deg);
+            opacity: 0;
+        }
+
+        html[data-theme='dark'] .preferences-theme-icon--moon {
+            color: #a7b4c7;
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+        }
+
+        .preferences-chip--theme.is-switching {
+            box-shadow: 0 0 0 4px rgba(47, 128, 195, 0.12), 0 16px 30px rgba(57, 102, 143, 0.14);
+        }
+
+        .preferences-chip--theme.is-switching .preferences-theme-stack {
+            animation: preferences-theme-flip 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .preferences-chip--theme.is-switching .preferences-chip__glow {
+            animation: preferences-theme-glow 0.42s ease;
+        }
+
+        .preferences-select--ghost {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        @keyframes preferences-theme-flip {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(185deg) scale(0.78); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes preferences-theme-glow {
+            0% { transform: scale(1); opacity: 0.82; }
+            50% { transform: scale(1.12); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.88; }
+        }
+    

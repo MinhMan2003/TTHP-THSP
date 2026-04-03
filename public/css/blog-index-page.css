@@ -1,0 +1,125 @@
+    .blog-index-page {
+        gap: 1.5rem;
+    }
+
+    .blog-story-card {
+        display: grid;
+        gap: 0.95rem;
+        align-content: start;
+        padding: 1rem;
+    }
+
+    .blog-school-thumb {
+        height: 220px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        border-radius: 20px;
+        background: #fff;
+        border: 1px solid rgba(20, 65, 124, 0.08);
+    }
+
+    .blog-school-thumb__img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    .blog-story-card__meta,
+    .blog-story-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+    }
+
+    .blog-story-card h3 {
+        margin: 0;
+        color: var(--content-text);
+        font-size: 1.1rem;
+        line-height: 1.38;
+        font-weight: 800;
+    }
+
+    .blog-story-card__excerpt {
+        margin: 0;
+        color: var(--content-muted);
+        line-height: 1.75;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .blog-story-card__footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-top: auto;
+        padding-top: 0.2rem;
+    }
+
+    .blog-story-card__reading {
+        color: var(--content-muted);
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+
+    .blog-source-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        font-weight: 700;
+        color: #14417c;
+        text-decoration: none;
+    }
+
+    .blog-source-link:hover {
+        color: #0f2f5e;
+    }
+
+    .blog-source-link--action,
+    .blog-source-link--muted {
+        min-height: 42px;
+        padding: 0.72rem 0.95rem;
+        border-radius: 14px;
+        border: 1px solid rgba(20, 65, 124, 0.1);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 249, 253, 0.96) 100%);
+    }
+
+    .blog-source-link--muted {
+        color: var(--content-text);
+    }
+
+    html[data-theme='dark'] .blog-source-link--action,
+    html[data-theme='dark'] .blog-source-link--muted {
+        border-color: rgba(123, 164, 198, 0.16);
+        background: linear-gradient(180deg, rgba(17, 30, 44, 0.98) 0%, rgba(12, 22, 34, 0.98) 100%);
+        color: var(--content-text);
+    }
+
+    @media (max-width: 767px) {
+        .blog-story-card {
+            padding: 0.95rem;
+        }
+
+        .blog-school-thumb {
+            height: 180px;
+            padding: 0.85rem;
+        }
+
+        .blog-story-card__footer,
+        .blog-story-card__actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .blog-source-link--action,
+        .blog-source-link--muted {
+            width: 100%;
+        }
+    }

@@ -1,582 +1,399 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme-preference="{{ ui_theme_preference() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Panel') - Quản lý Khóa học</title>
+    <title>@yield('title', __('admin_layout.browser_title_fallback')) - {{ __('admin_layout.browser_title_suffix') }}</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('favicon.png') }}?v=2">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Flasher Toastr CSS -->
-    <link rel="stylesheet" href="{{ asset('vendor/flasher/toastr.min.css') }}">
-    <!-- SweetAlert2 CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="preload" href="{{ asset('vendor/fontawesome/css/all.min.css') }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}"></noscript>
+    <link rel="stylesheet" href="{{ asset('css/frontend-performance.css') }}?v=1">
+    <link rel="preload" href="{{ asset('css/preferences-controls.css') }}?v=1" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ asset('css/preferences-controls.css') }}?v=1"></noscript>
+    <script>
+        (function () {
+            const themePreference = @json(ui_theme_preference());
+            const root = document.documentElement;
+            const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+            const resolveTheme = function (preference) {
+                return preference === 'system' ? (mediaQuery.matches ? 'dark' : 'light') : preference;
+            };
 
-    <style>
-        :root {
-            /* Black & White & Blue Color Palette */
-            --sidebar-width: 260px;
-            --primary-color: #0ea5e9;
-            --primary-hover: #0ea5e9;
-            --primary-light: #38bdf8;
-            --secondary-color: #1e293b;
-            --accent-cyan: #06b6d4;
-            --accent-emerald: #10b981;
-            --accent-rose: #f43f5e;
-            --accent-yellow: #f59e0b;
-            
-            /* Text Colors */
-            --text-dark: #0f172a;
-            --text-muted: #64748b;
-            
-            /* Shadows */
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-        }
+            const applyTheme = function (preference) {
+                const resolvedTheme = resolveTheme(preference);
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f1f5f9;
-        }
+                root.dataset.themePreference = preference;
+                root.dataset.theme = resolvedTheme;
+                root.style.colorScheme = resolvedTheme;
+            };
 
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            width: var(--sidebar-width);
-            background: #1e293b;
-            color: white;
-            overflow-y: auto;
-            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
-            z-index: 1000;
-        }
+            applyTheme(themePreference);
 
-        .sidebar-brand {
-            padding: 1.5rem;
-            font-size: 1.3rem;
-            font-weight: 700;
-            text-align: center;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
+            const handleSystemThemeChange = function () {
+                if ((root.dataset.themePreference || themePreference) === 'system') {
+                    applyTheme('system');
+                }
+            };
 
-        .sidebar-brand-icon {
-            width: 36px;
-            height: 36px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .sidebar-menu {
-            padding: 1rem 0;
-        }
-
-        .sidebar-menu a {
-            display: flex;
-            align-items: center;
-            padding: 0.85rem 1.5rem;
-            color: rgba(255,255,255,0.8);
-            text-decoration: none;
-            transition: all 0.25s ease;
-            border-left: 3px solid transparent;
-            font-weight: 500;
-        }
-
-        .sidebar-menu a:hover,
-        .sidebar-menu a.active {
-            background: rgba(14, 165, 233, 0.25);
-            color: #38bdf8;
-            border-left-color: #0ea5e9;
-        }
-
-        .sidebar-menu a.active {
-            background: rgba(255,255,255,0.2);
-            font-weight: 600;
-        }
-
-        .sidebar-menu i {
-            width: 25px;
-            margin-right: 12px;
-            text-align: center;
-        }
-
-        .main-content {
-            margin-left: var(--sidebar-width);
-            min-height: 100vh;
-        }
-
-        .topbar {
-            background: white;
-            padding: 1rem 2rem;
-            box-shadow: var(--shadow-sm);
-            margin-bottom: 2rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .content-wrapper {
-            padding: 0 2rem 2rem;
-        }
-
-        .card {
-            border: none;
-            border-radius: 16px;
-            box-shadow: var(--shadow-md);
-            margin-bottom: 2rem;
-            overflow: hidden;
-        }
-
-        .card-header {
-            background: white;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 1.25rem 1.5rem;
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            border-radius: 10px;
-            padding: 0.5rem 1.25rem;
-            font-weight: 500;
-            transition: all 0.25s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
-            border-color: var(--primary-hover);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-        }
-
-        .btn-outline-primary {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
-            border-radius: 10px;
-        }
-
-        .btn-outline-primary:hover {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        .alert {
-            border-radius: 12px;
-            border: none;
-        }
-
-        .alert-danger {
-            background: linear-gradient(135deg, rgba(244, 63, 94, 0.1) 0%, rgba(244, 63, 94, 0.05) 100%);
-            color: #9f1239;
-            border-left: 4px solid var(--accent-rose);
-        }
-
-        .table-hover tbody tr:hover {
-            background-color: rgba(2, 132, 199, 0.04);
-        }
-
-        .badge {
-            padding: 0.4rem 0.75rem;
-            font-weight: 500;
-            border-radius: 8px;
-        }
-
-        /* Badge colors - clear visibility */
-        .badge.bg-success {
-            background: #10b981 !important;
-            color: white !important;
-        }
-
-        .badge.bg-primary {
-            background: #0ea5e9 !important;
-            color: white !important;
-        }
-
-        .badge.bg-warning {
-            background: #f59e0b !important;
-            color: #1e293b !important;
-        }
-
-        .badge.bg-danger {
-            background: #ef4444 !important;
-            color: white !important;
-        }
-
-        .badge.bg-info {
-            background: #0ea5e9 !important;
-            color: white !important;
-        }
-
-        .badge.bg-secondary {
-            background: #64748b !important;
-            color: white !important;
-        }
-
-        .stat-card {
-            border-radius: 16px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-md);
-            transition: all 0.3s ease;
-        }
-
-        /* Mobile: 2 columns grid - save space */
-        @media (max-width: 576px) {
-            .stat-card {
-                min-width: unset;
-                flex: unset;
-                padding: 0.75rem;
-                border-radius: 12px;
+            if (typeof mediaQuery.addEventListener === 'function') {
+                mediaQuery.addEventListener('change', handleSystemThemeChange);
+            } else if (typeof mediaQuery.addListener === 'function') {
+                mediaQuery.addListener(handleSystemThemeChange);
             }
+        })();
+    </script>
 
-            .stat-card .text-xs {
-                font-size: 0.6rem;
-                margin-bottom: 0.25rem;
-            }
-
-            .stat-card .h4, .stat-card .h5 {
-                font-size: 1rem;
-                margin-bottom: 0;
-            }
-
-            .stat-card .text-white,
-            .stat-card [style*="font-size: 2rem"] {
-                font-size: 1.25rem !important;
-                opacity: 0.4;
-                margin: 0;
-            }
-
-            .stat-card .d-flex {
-                gap: 0.5rem;
-            }
-
-            /* Grid 2 columns */
-            .row:not(.table-row):not(.no-g) {
-                display: grid !important;
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 0.5rem;
-                overflow-x: unset;
-            }
-
-            .row > [class*="col-"] {
-                padding-right: 0;
-                padding-left: 0;
-            }
-
-            .mb-4, .mb-3 {
-                margin-bottom: 0.5rem !important;
-            }
-
-            .card {
-                margin-bottom: 0.75rem;
-                border-radius: 12px;
-            }
-
-            .card-body {
-                padding: 0.75rem;
-            }
-
-            .card-header {
-                padding: 0.75rem 1rem;
-                font-size: 0.9rem;
-            }
-
-            /* Compact table */
-            .table {
-                font-size: 0.8rem;
-            }
-
-            .table th, .table td {
-                padding: 0.5rem 0.25rem;
-            }
-
-            .btn {
-                padding: 0.35rem 0.75rem;
-                font-size: 0.8rem;
-            }
-
-            .badge {
-                padding: 0.25rem 0.5rem;
-                font-size: 0.7rem;
-            }
-
-            /* Smaller topbar */
-            .topbar {
-                padding: 0.75rem 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .topbar h4 {
-                font-size: 1rem;
-            }
-
-            .content-wrapper {
-                padding: 0 0.75rem 0.75rem;
-            }
-        }
-
-        /* Tablet: 2 columns */
-        @media (min-width: 577px) and (max-width: 768px) {
-            .row:not(.table-row):not(.no-g) {
-                display: grid !important;
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 0.75rem;
-            }
-        }
-
-        .stat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .stat-card.primary {
-            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-            color: white;
-        }
-
-        .stat-card.success {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
-        }
-
-        .stat-card.warning {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            color: white;
-        }
-
-        .stat-card.info {
-            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-            color: white;
-        }
-
-        /* Stat card text colors */
-        .stat-card .text-white-50 {
-            color: rgba(255, 255, 255, 0.8) !important;
-        }
-
-        .stat-card .text-white {
-            color: #ffffff !important;
-        }
-
-        /* Form controls */
-        .form-control:focus,
-        .form-select:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
-        }
-
-        /* Pagination */
-        .page-link {
-            color: var(--primary-color);
-            border-radius: 8px;
-            margin: 0 3px;
-        }
-
-        .page-link:hover {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            color: white;
-        }
-
-        .page-item.active .page-link {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-        }
-
-        /* Modal */
-        .modal-content {
-            border-radius: 16px;
-            border: none;
-        }
-
-        .modal-header {
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .sidebar {
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-
-            .sidebar.show {
-                transform: translateX(0);
-            }
-
-            .main-content {
-                margin-left: 0;
-            }
-
-            .topbar {
-                padding: 1rem;
-            }
-
-            .content-wrapper {
-                padding: 0 1rem 1rem;
-            }
-
-            .topbar h4 {
-                font-size: 1.1rem;
-            }
-        }
-
-        /* Mobile sidebar overlay */
-        .sidebar-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 999;
-        }
-
-        @media (max-width: 768px) {
-            .sidebar-overlay.show {
-                display: block;
-            }
-        }
-    </style>
-
-    <!-- Text color overrides -->
-    <style>
-        .text-primary {
-            color: var(--primary-color) !important;
-        }
-        .text-info {
-            color: var(--accent-cyan) !important;
-        }
-        .text-success {
-            color: var(--accent-emerald) !important;
-        }
-        .text-warning {
-            color: var(--accent-yellow) !important;
-        }
-        .text-danger {
-            color: var(--accent-rose) !important;
-        }
-
-        .text-muted {
-            color: #64748b !important;
-        }
-
-        /* Override for white text on gradient backgrounds */
-        .text-white-50 {
-            color: rgba(255, 255, 255, 0.75) !important;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/admin-layout.css') }}?v=1">
 
     @stack('styles')
 </head>
 <body>
-    <!-- Sidebar Overlay -->
+    @php
+        $authUser = auth()->user();
+        $topbarActions = trim($__env->yieldContent('topbar-actions'));
+        $adminT = fn (string $key, array $replace = []) => __('admin_layout.' . $key, $replace);
+        $brandRoleLabel = match (true) {
+            $authUser?->isAccountant() => $adminT('brand_role_accountant'),
+            default => $adminT('brand_role_admin'),
+        };
+
+        $userMenuRoleLabel = match (true) {
+            $authUser?->isAccountant() => $adminT('user_menu.internal_accountant'),
+            default => $adminT('user_menu.system_admin'),
+        };
+
+        $canViewAdminNotifications = (bool) ($authUser?->canViewFeeNoticeDispatches() || $authUser?->canSendFeeNotices());
+        $adminNotificationsEnabled = $canViewAdminNotifications
+            && \App\Support\SchemaCache::hasTable('notifications');
+        $secondaryAdminLinks = array_values(array_filter([
+            $authUser?->canViewFeeNoticeDispatches()
+                ? [
+                    'label' => $adminT('items.fee_notice_dispatches.label'),
+                    'icon' => 'fa-paper-plane',
+                    'route' => 'admin.tuition.fee-notice-dispatches.index',
+                    'active' => request()->routeIs('admin.tuition.fee-notice-dispatches.*'),
+                ]
+                : null,
+            $authUser?->canViewAuditLogs()
+                ? [
+                    'label' => $adminT('items.audit_logs.label'),
+                    'icon' => 'fa-shield-halved',
+                    'route' => 'admin.tuition.audit-logs.index',
+                    'active' => request()->routeIs('admin.tuition.audit-logs.*'),
+                ]
+                : null,
+            $authUser?->canViewStatistics()
+                ? [
+                    'label' => $adminT('items.analytics.label'),
+                    'icon' => 'fa-chart-pie',
+                    'route' => 'admin.statistics.index',
+                    'active' => request()->routeIs('admin.statistics.*'),
+                ]
+                : null,
+            $authUser?->canManageAdminSettings()
+                ? [
+                    'label' => $adminT('items.settings.label'),
+                    'icon' => 'fa-sliders',
+                    'route' => 'admin.tuition.settings.index',
+                    'active' => request()->routeIs('admin.tuition.settings.*'),
+                ]
+                : null,
+            $authUser?->canManageInternalUsers()
+                ? [
+                    'label' => $adminT('items.users.label'),
+                    'icon' => 'fa-users-cog',
+                    'route' => 'admin.users.index',
+                    'active' => request()->routeIs('admin.users.*'),
+                ]
+                : null,
+        ]));
+
+        $adminNavGroups = [
+            [
+                'label' => $adminT('groups.navigation'),
+                'items' => [
+                    [
+                        'label' => $adminT('items.dashboard.label'),
+                        'hint' => $adminT('items.dashboard.hint'),
+                        'icon' => 'fa-house',
+                        'route' => 'admin.tuition.dashboard',
+                        'active' => request()->routeIs('admin.dashboard') || request()->routeIs('admin.tuition.dashboard'),
+                    ],
+                ],
+            ],
+            [
+                'label' => $adminT('groups.tuition'),
+                'items' => [
+                    [
+                        'label' => $adminT('items.students.label'),
+                        'hint' => $adminT('items.students.hint'),
+                        'icon' => 'fa-user-graduate',
+                        'route' => 'admin.tuition.students.index',
+                        'active' => request()->routeIs('admin.tuition.students.*'),
+                        'disabled' => !$authUser?->canManageStudents(),
+                    ],
+                    [
+                        'label' => $adminT('items.transactions.label'),
+                        'hint' => $adminT('items.transactions.hint'),
+                        'icon' => 'fa-receipt',
+                        'route' => 'admin.tuition.transactions.index',
+                        'active' => request()->routeIs('admin.tuition.transactions.*'),
+                        'disabled' => !$authUser?->canViewTransactions(),
+                    ],
+                    [
+                        'label' => $adminT('items.collections.label'),
+                        'hint' => $adminT('items.collections.hint'),
+                        'icon' => 'fa-layer-group',
+                        'route' => 'admin.tuition.fee-collections.index',
+                        'active' => request()->routeIs('admin.tuition.fee-collections.*'),
+                        'disabled' => !$authUser?->canManageFeeCollections(),
+                    ],
+                    [
+                        'label' => $adminT('items.student_fees.label'),
+                        'hint' => $adminT('items.student_fees.hint'),
+                        'icon' => 'fa-file-invoice-dollar',
+                        'route' => 'admin.tuition.student-fees.index',
+                        'active' => request()->routeIs('admin.tuition.student-fees.*'),
+                        'disabled' => !$authUser?->canViewStudentFees(),
+                    ],
+                    [
+                        'label' => $adminT('items.receipts.label'),
+                        'hint' => $adminT('items.receipts.hint'),
+                        'icon' => 'fa-scroll',
+                        'route' => 'admin.tuition.receipts.index',
+                        'active' => request()->routeIs('admin.tuition.receipts.*'),
+                        'disabled' => !$authUser?->canViewReceipts(),
+                    ],
+                    [
+                        'label' => $adminT('items.reports.label'),
+                        'hint' => $adminT('items.reports.hint'),
+                        'icon' => 'fa-chart-line',
+                        'route' => 'admin.tuition.reports.index',
+                        'active' => request()->routeIs('admin.tuition.reports.*'),
+                        'disabled' => !$authUser?->canViewTuitionReports(),
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+
     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-    <!-- Sidebar -->
-    <div class="sidebar" id="sidebar">
-        <div class="sidebar-brand">
-            <div class="sidebar-brand-icon">
-                <i class="fas fa-graduation-cap"></i>
-            </div>
-            <span>Admin Panel</span>
-        </div>
-        <div class="sidebar-menu">
-            <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <i class="fas fa-tachometer-alt"></i> Dashboard
+    <div class="admin-shell">
+        <aside class="sidebar" id="sidebar">
+            <a href="{{ route('admin.tuition.dashboard') }}" class="sidebar-brand text-decoration-none">
+                <span class="brand-mark">
+                    <img src="{{ asset('images/logothsp-web.png') }}" alt="{{ __('layout.brand_alt') }}" width="256" height="256" decoding="async">
+                </span>
+                <span class="brand-copy">
+                    <small>{{ __('admin_layout.brand_area') }}</small>
+                    <strong>{{ __('layout.brand_name') }}</strong>
+                    <small class="brand-role">{{ $brandRoleLabel }}</small>
+                </span>
             </a>
-            <a href="{{ route('admin.courses.index') }}" class="{{ request()->routeIs('admin.courses.*') ? 'active' : '' }}">
-                <i class="fas fa-book"></i> Quản lý Khóa học
-            </a>
-            <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
-                <i class="fas fa-shopping-cart"></i> Quản lý Đơn hàng
-            </a>
-            <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                <i class="fas fa-users"></i> Quản lý Người dùng
-            </a>
-            <a href="{{ route('admin.enrollments.index') }}" class="{{ request()->routeIs('admin.enrollments.*') ? 'active' : '' }}">
-                <i class="fas fa-user-graduate"></i> Quản lý Ghi danh
-            </a>
-            <a href="{{ route('admin.statistics.index') }}" class="{{ request()->routeIs('admin.statistics.*') ? 'active' : '' }}">
-                <i class="fas fa-chart-bar"></i> Thống kê
-            </a>
-            <hr style="border-color: rgba(255,255,255,0.2);">
-            <a href="/">
-                <i class="fas fa-home"></i> Về trang chủ
-            </a>
-            <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                <i class="fas fa-sign-out-alt"></i> Đăng xuất
-            </a>
-            <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                @csrf
-            </form>
-        </div>
-    </div>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Topbar -->
-        <div class="topbar d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center">
-                <!-- Mobile Menu Toggle -->
-                <button class="btn me-3 d-lg-none" onclick="toggleSidebar()" style="font-size: 1.2rem;">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <h4 class="mb-0">@yield('page-title', 'Dashboard')</h4>
+            <div class="sidebar-scroll">
+                @foreach($adminNavGroups as $group)
+                    @php
+                        $hasInteractiveItems = collect($group['items'])->contains(fn ($item) => empty($item['disabled']));
+                    @endphp
+                    @continue(!$hasInteractiveItems)
+                    <section class="sidebar-section">
+                        <div class="sidebar-section-label">{{ $group['label'] }}</div>
+                        <nav class="sidebar-nav">
+                            @foreach($group['items'] as $item)
+                                @if(!empty($item['disabled']))
+                                    <span class="sidebar-link-static">
+                                        <span class="sidebar-link-icon">
+                                            <i class="fas {{ $item['icon'] }}"></i>
+                                        </span>
+                                        <div class="sidebar-link-body">
+                                            <span class="sidebar-link-title">{{ $item['label'] }}</span>
+                                            <small class="sidebar-link-hint">{{ $item['hint'] }}</small>
+                                        </div>
+                                    </span>
+                                @else
+                                    <a href="{{ $item['url'] ?? route($item['route']) }}" class="sidebar-link {{ !empty($item['active']) ? 'active' : '' }}">
+                                        <span class="sidebar-link-icon">
+                                            <i class="fas {{ $item['icon'] }}"></i>
+                                        </span>
+                                        <div class="sidebar-link-body">
+                                            <span class="sidebar-link-title">{{ $item['label'] }}</span>
+                                            <small class="sidebar-link-hint">{{ $item['hint'] }}</small>
+                                        </div>
+                                        <span class="sidebar-link-arrow"><i class="fas fa-angle-right"></i></span>
+                                    </a>
+                                @endif
+                            @endforeach
+                        </nav>
+                    </section>
+                @endforeach
             </div>
-            <div class="d-flex align-items-center">
-                <!-- Avatar Section -->
-                <div class="dropdown">
-                    <button class="btn d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        @if(auth()->user()->avatar)
-                            <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}"
-                                 class="rounded-circle me-2" width="36" height="36" style="object-fit: cover;">
-                        @else
-                            <div class="rounded-circle d-flex align-items-center justify-content-center text-white me-2"
-                                 style="width: 36px; height: 36px; background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); font-size: 0.9rem;">
-                                {{ auth()->user()->avatar_initials }}
+        </aside>
+
+        <main class="main">
+        <div class="topbar">
+            <div class="topbar-row d-flex align-items-center flex-grow-1 min-w-0">
+                <div class="topbar-main">
+                    <div class="d-flex align-items-start gap-3 flex-grow-1">
+                        <button class="topbar-sidebar-toggle d-lg-none" type="button" onclick="toggleSidebar()" aria-label="Mở menu quản trị">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div class="topbar-heading">
+                            <div class="d-flex align-items-start justify-content-between gap-2">
+                                <div class="flex-grow-1 min-w-0">
+                                    <h1 class="topbar-title">@yield('page-title', __('admin_layout.page_title_fallback'))</h1>
+                                    <p class="topbar-subtitle">@yield('page-description', __('admin_layout.page_description_fallback'))</p>
+                                </div>
+                                @if($topbarActions !== '')
+                                    <button class="topbar-mobile-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#adminTopbarMobilePanel" aria-expanded="false" aria-controls="adminTopbarMobilePanel" aria-label="Mở nhanh thao tác trang">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                @endif
                             </div>
-                        @endif
-                        <span class="me-2">{{ auth()->user()->name }}</span>
-                        <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="topbar-right d-flex align-items-center gap-3">
+                @if($topbarActions !== '')
+                    <div class="topbar-actions-desktop d-none d-lg-flex align-items-center gap-3">
+                        {!! $topbarActions !!}
+                    </div>
+                @endif
+                <div class="d-none d-lg-flex align-items-center">
+                    @include('partials.preferences-controls', [
+                        'containerClass' => 'preferences-bar',
+                        'formClass' => 'preferences-form',
+                        'labelClass' => 'preferences-label',
+                        'selectClass' => 'preferences-select',
+                    ])
+                </div>
+                @if($canViewAdminNotifications)
+                    <div class="dropdown" id="adminNotificationDropdown">
+                        <button
+                            id="adminNotificationDropdownToggle"
+                            class="btn btn-light position-relative rounded-4 border-0 shadow-sm px-3 py-2"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                            title="Thông báo quản trị"
+                        >
+                            <i class="fas fa-bell"></i>
+                            <span id="adminNotificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
+                                0
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 p-0 admin-notification-menu">
+                            <div id="adminNotificationMenuContent">
+                                <div class="p-3 text-muted small">Đang tải thông báo quản trị...</div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+                <div class="dropdown">
+                    <button class="btn p-0 border-0 bg-transparent" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="{{ $authUser->name }} ({{ $authUser->role_label }})">
+                        <span class="user-chip user-chip--round">
+                            @if($authUser->avatar)
+                                <img src="{{ $authUser->avatar_url }}" alt="{{ $authUser->name }}" class="rounded-circle" width="40" height="40" decoding="async" style="object-fit: cover;">
+                            @else
+                                <span class="user-avatar">{{ $authUser->avatar_initials }}</span>
+                            @endif
+                        </span>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="{{ route('profile.show') }}">
-                            <i class="fas fa-user me-2"></i>Thông tin cá nhân
-                        </a></li>
-                        <li><hr class="dropdown-divider"></li>
+                                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-4 admin-user-menu">
+                        <li class="dropdown-header admin-user-menu-header">
+                            <span class="admin-user-menu-avatar">
+                                @if($authUser->avatar)
+                                    <img src="{{ $authUser->avatar_url }}" alt="{{ $authUser->name }}" width="44" height="44" loading="lazy" decoding="async">
+                                @else
+                                    {{ $authUser->avatar_initials }}
+                                @endif
+                            </span>
+                            <span class="d-block min-w-0">
+                                <span class="admin-user-menu-name d-block">{{ $authUser->name }}</span>
+                                <span class="admin-user-menu-meta d-block">
+                                    {{ str_contains((string) $authUser->email, '@') ? __('admin_layout.user_menu.account', ['email' => $authUser->email]) : __('admin_layout.user_menu.internal_account') }}
+                                </span>
+                                <span class="admin-user-menu-meta d-block">{{ $userMenuRoleLabel }}</span>
+                            </span>
+                        </li>
                         <li>
-                            <a class="dropdown-item text-danger" href="#" onclick="event.preventDefault(); document.getElementById('logout-form-topbar').submit();">
-                                <i class="fas fa-sign-out-alt me-2"></i>Đăng xuất
+                            <a class="dropdown-item rounded-3" href="{{ route('profile.show') }}">
+                                <i class="fas fa-user me-2"></i>{{ __('admin_layout.user_menu.profile') }}
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item rounded-3" href="{{ url('/') }}">
+                                <i class="fas fa-house me-2"></i>{{ __('admin_layout.user_menu.user_portal') }}
+                            </a>
+                        </li>
+                        @if(count($secondaryAdminLinks) > 0)
+                            <li><hr class="dropdown-divider my-2"></li>
+                            @foreach($secondaryAdminLinks as $item)
+                                <li>
+                                    <a class="dropdown-item rounded-3 {{ !empty($item['active']) ? 'active' : '' }}" href="{{ route($item['route']) }}">
+                                        <i class="fas {{ $item['icon'] }} me-2"></i>{{ $item['label'] }}
+                                    </a>
+                                </li>
+                            @endforeach
+                        @endif
+                        <li><hr class="dropdown-divider my-2"></li>
+                        <li class="px-2 py-1 d-lg-none">
+                            @include('partials.preferences-controls', [
+                                'containerClass' => 'preferences-bar',
+                                'formClass' => 'preferences-form',
+                                'labelClass' => 'preferences-label',
+                                'selectClass' => 'preferences-select',
+                            ])
+                        </li>
+                        <li><hr class="dropdown-divider my-2"></li>
+                        <li>
+                            <a class="dropdown-item rounded-3 text-danger" href="#" onclick="event.preventDefault(); document.getElementById('logout-form-topbar').submit();">
+                                <i class="fas fa-right-from-bracket me-2"></i>{{ __('admin_layout.user_menu.logout') }}
                             </a>
                         </li>
                     </ul>
-                    <form id="logout-form-topbar" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    <form id="logout-form-topbar" action="{{ route('logout') }}" method="POST" class="d-none">
                         @csrf
                     </form>
                 </div>
+                </div>
             </div>
-        </div>
 
-        <!-- Content -->
+            @if($topbarActions !== '')
+                <div class="collapse topbar-mobile-panel d-lg-none" id="adminTopbarMobilePanel">
+                    <div class="topbar-mobile-grid">
+                        <div class="topbar-mobile-actions">
+                            {!! $topbarActions !!}
+                        </div>
+                        <div class="topbar-mobile-preferences">
+                            @include('partials.preferences-controls', [
+                                'containerClass' => 'preferences-bar',
+                                'formClass' => 'preferences-form',
+                                'labelClass' => 'preferences-label',
+                                'selectClass' => 'preferences-select',
+                            ])
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </div>
         <div class="content-wrapper">
-            @if($errors->any())
+            @if(session('show_welcome_screen') && session('welcome_message'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert" data-auto-dismiss="5000">
+                    {{ session('welcome_message') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+            @if(isset($errors) && $errors->any())
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                    <i class="fas fa-exclamation-triangle me-2"></i>
-                    <strong>Có lỗi xảy ra:</strong>
+                    <strong>{{ __('admin_layout.alerts.error_heading') }}</strong>
                     <ul class="mb-0 mt-2">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -586,52 +403,419 @@
                 </div>
             @endif
 
-            <!-- Main Content -->
+            @if(session('error'))
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    {{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+            @if(session('warning'))
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    {{ session('warning') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
             @yield('content')
         </div>
+        </main>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @php
+        $requiresSweetAlert = trim((string) $__env->yieldPushContent('requires-swal')) !== ''
+            || session()->has('success_modal')
+            || session()->has('warning_modal')
+            || session()->has('error_modal')
+            || session()->has('show_welcome_screen')
+            || session()->has('swal_success')
+            || session()->has('swal_error');
+        $renderSweetAlertHelper = session()->has('alert.config') || session()->has('alert.delete');
+    @endphp
 
-    <!-- SweetAlert2 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}" defer></script>
+    @if($requiresSweetAlert && !$renderSweetAlertHelper)
+        <script src="{{ asset('vendor/sweetalert/sweetalert.all.js') }}"></script>
+    @endif
+    @if($renderSweetAlertHelper)
+        @include('sweetalert::alert')
+    @endif
 
-    <!-- Flasher Toastr JS -->
-    <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script>
-    <script src="{{ asset('vendor/flasher/toastr.min.js') }}"></script>
-
-    <!-- Render Flasher notifications -->
-    @flasher_render
-
-    <!-- Include SweetAlert -->
-    @include('sweetalert::alert')
-
+    {{-- Legacy inline admin layout script moved to public/js/admin-layout.js.
     <script>
-        // Toggle sidebar on mobile
+        const resolveAdminToastContainer = () => {
+            let container = document.getElementById('admin-toast-container');
+            if (container) {
+                return container;
+            }
+
+            container = document.createElement('div');
+            container.id = 'admin-toast-container';
+            container.setAttribute('aria-live', 'polite');
+            container.setAttribute('aria-atomic', 'true');
+            document.body.appendChild(container);
+
+            return container;
+        };
+
+        const dismissAdminToast = (toast) => {
+            if (!toast || toast.dataset.closing === '1') {
+                return;
+            }
+
+            toast.dataset.closing = '1';
+            toast.classList.remove('is-visible');
+
+            window.setTimeout(() => {
+                toast.remove();
+            }, 220);
+        };
+
+        const showAdminToast = (level, message, titleOverride = null) => {
+            if (!message) {
+                return;
+            }
+
+            const toastContainer = resolveAdminToastContainer();
+            const toast = document.createElement('div');
+            const icon = document.createElement('span');
+            const content = document.createElement('div');
+            const title = document.createElement('strong');
+            const messageNode = document.createElement('div');
+            const closeButton = document.createElement('button');
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info',
+            };
+            const labels = {
+                success: 'Thành công',
+                error: 'Lỗi',
+                warning: 'Lưu ý',
+                info: 'Thông tin',
+            };
+
+            toast.className = `admin-toast admin-toast--${level}`;
+            icon.className = 'admin-toast__icon';
+            icon.innerHTML = `<i class="fas ${icons[level] || icons.info}" aria-hidden="true"></i>`;
+
+            content.className = 'admin-toast__content';
+            title.className = 'admin-toast__title';
+            title.textContent = titleOverride || labels[level] || labels.info;
+            messageNode.className = 'admin-toast__message';
+            messageNode.textContent = message;
+
+            closeButton.type = 'button';
+            closeButton.className = 'admin-toast__close';
+            closeButton.setAttribute('aria-label', 'Đóng thông báo');
+            closeButton.innerHTML = '<i class="fas fa-xmark" aria-hidden="true"></i>';
+            closeButton.addEventListener('click', () => dismissAdminToast(toast));
+
+            content.appendChild(title);
+            content.appendChild(messageNode);
+            toast.appendChild(icon);
+            toast.appendChild(content);
+            toast.appendChild(closeButton);
+            toastContainer.appendChild(toast);
+
+            window.requestAnimationFrame(() => {
+                toast.classList.add('is-visible');
+            });
+
+            window.setTimeout(() => {
+                dismissAdminToast(toast);
+            }, 6000);
+        };
+
+        @if(session('success_modal'))
+            if (window.Swal) {
+                Swal.fire(@json(session('success_modal')));
+            }
+        @elseif(session('warning_modal'))
+            if (window.Swal) {
+                Swal.fire(@json(session('warning_modal')));
+            }
+        @elseif(session('error_modal'))
+            if (window.Swal) {
+                Swal.fire(@json(session('error_modal')));
+            }
+        @elseif(session('success'))
+            if (window.Swal) {
+                Swal.fire({
+                    icon: 'success',
+                    title: @json(__('admin_layout.alerts.success_title')),
+                    text: @json(session('success')),
+                    confirmButtonText: @json(__('admin_layout.alerts.confirm')),
+                    confirmButtonColor: '#6d5efc'
+                });
+            }
+        @endif
+
+        @if(session('error'))
+            if (window.Swal) {
+                Swal.fire({
+                    icon: 'error',
+                    title: @json(__('admin_layout.alerts.error_title')),
+                    text: @json(session('error')),
+                    confirmButtonText: @json(__('admin_layout.alerts.confirm')),
+                    confirmButtonColor: '#ef4444'
+                });
+            } else {
+                showAdminToast('error', @json(session('error')), @json(__('admin_layout.alerts.error_title')));
+            }
+        @endif
+
+        @if(session('warning'))
+            if (window.Swal) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: @json(__('admin_layout.alerts.notice_title')),
+                    text: @json(session('warning')),
+                    confirmButtonText: @json(__('admin_layout.alerts.confirm')),
+                    confirmButtonColor: '#f59e0b'
+                });
+            } else {
+                showAdminToast('warning', @json(session('warning')), @json(__('admin_layout.alerts.notice_title')));
+            }
+        @endif
+
         function toggleSidebar() {
+            if (window.innerWidth > 991.98) {
+                return;
+            }
+
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebarOverlay');
+
             sidebar.classList.toggle('show');
-            if (overlay) {
-                overlay.classList.toggle('show');
-            }
+            overlay.classList.toggle('show');
         }
 
-        document.addEventListener('DOMContentLoaded', function () {
-            document.querySelectorAll('img[src*="/storage/thumbnails/"]').forEach(function (img) {
-                img.addEventListener('error', function () {
-                    this.style.display = 'none';
-                    var fallback = document.createElement('div');
-                    fallback.innerHTML = '<i class="fas fa-image fa-2x text-muted"></i>';
-                    fallback.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:60px;height:40px;';
-                    if (this.parentElement) {
-                        this.parentElement.insertBefore(fallback, this.nextSibling);
+        @if($adminNotificationsEnabled)
+        (function () {
+            const pollUrl = @json(route('admin.tuition.notifications.poll'));
+            const bootTimestamp = Date.now();
+            const badge = document.getElementById('adminNotificationBadge');
+            const seenStorageKey = 'admin-notification-toast-seen';
+            let seenIds = new Set();
+            let pollInFlight = false;
+
+            try {
+                const stored = JSON.parse(sessionStorage.getItem(seenStorageKey) || '[]');
+                if (Array.isArray(stored)) {
+                    seenIds = new Set(stored);
+                }
+            } catch (error) {
+                seenIds = new Set();
+            }
+
+            function persistSeenIds() {
+                try {
+                    sessionStorage.setItem(seenStorageKey, JSON.stringify(Array.from(seenIds).slice(-120)));
+                } catch (error) {
+                    // Ignore storage errors.
+                }
+            }
+
+            function updateBadge(count) {
+                if (!badge) {
+                    return;
+                }
+
+                if (count > 0) {
+                    badge.textContent = count > 99 ? '99+' : String(count);
+                    badge.classList.remove('d-none');
+                } else {
+                    badge.textContent = '0';
+                    badge.classList.add('d-none');
+                }
+            }
+
+            function resolveToastLevel(severity) {
+                switch (severity) {
+                    case 'success':
+                        return 'success';
+                    case 'error':
+                        return 'error';
+                    case 'warning':
+                        return 'warning';
+                    default:
+                        return 'info';
+                }
+            }
+
+            function showToast(title, message, severity) {
+                const level = resolveToastLevel(severity);
+                showAdminToast(level, message, title);
+            }
+
+            function collectFreshNotifications(items) {
+                return (Array.isArray(items) ? items : []).filter((item) => {
+                    if (!item || !item.id || !item.created_at) {
+                        return false;
                     }
+
+                    const createdAt = Date.parse(item.created_at);
+
+                    if (Number.isNaN(createdAt) || createdAt < (bootTimestamp - 5000) || seenIds.has(item.id)) {
+                        return false;
+                    }
+
+                    return ['fee_notice_dispatch', 'payment_transfer'].includes(item.notification_type);
                 });
+            }
+
+            function announceNotifications(items) {
+                if (!items.length) {
+                    return;
+                }
+
+                items.forEach((item) => seenIds.add(item.id));
+                persistSeenIds();
+
+                const paymentTransfers = items.filter((item) => item.notification_type === 'payment_transfer');
+                const feeNoticeItems = items.filter((item) => item.notification_type === 'fee_notice_dispatch');
+                const otherItems = items.filter((item) => !['payment_transfer', 'fee_notice_dispatch'].includes(item.notification_type));
+
+                if (paymentTransfers.length > 1) {
+                    showToast(
+                        'Có ' + paymentTransfers.length + ' giao dịch chuyển khoản mới',
+                        'Mở chuông thông báo hoặc trang giao dịch để kiểm tra và đối soát.',
+                        'success'
+                    );
+                } else if (paymentTransfers.length === 1) {
+                    const item = paymentTransfers[0];
+                    showToast(
+                        item.title || 'Có giao dịch chuyển khoản mới',
+                        item.summary || 'Hệ thống vừa ghi nhận một giao dịch chuyển khoản mới.',
+                        item.severity || 'success'
+                    );
+                }
+
+                if (feeNoticeItems.length > 3) {
+                    const sentCount = feeNoticeItems.filter((item) => item.status === 'sent').length;
+                    const failedCount = feeNoticeItems.filter((item) => item.status === 'failed').length;
+                    const skippedCount = feeNoticeItems.filter((item) => item.status === 'skipped').length;
+                    const summaryParts = [];
+
+                    if (sentCount > 0) {
+                        summaryParts.push(sentCount + ' email gửi thành công');
+                    }
+                    if (failedCount > 0) {
+                        summaryParts.push(failedCount + ' email gửi thất bại');
+                    }
+                    if (skippedCount > 0) {
+                        summaryParts.push(skippedCount + ' email bị bỏ qua');
+                    }
+
+                    showToast('Kết quả gửi email đã cập nhật', summaryParts.join(', '), failedCount > 0 ? 'warning' : 'success');
+                } else {
+                    feeNoticeItems
+                        .sort((left, right) => Date.parse(left.created_at) - Date.parse(right.created_at))
+                        .forEach((item) => showToast(item.title || 'Thông báo quản trị', item.summary || 'Bạn có một thông báo mới.', item.severity || 'info'));
+                }
+
+                otherItems
+                    .sort((left, right) => Date.parse(left.created_at) - Date.parse(right.created_at))
+                    .forEach((item) => showToast(item.title || 'Thông báo quản trị', item.summary || 'Bạn có một thông báo mới.', item.severity || 'info'));
+            }
+
+            async function pollAdminNotifications() {
+                if (pollInFlight || document.hidden) {
+                    return;
+                }
+
+                pollInFlight = true;
+
+                try {
+                    const response = await fetch(pollUrl, {
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                        credentials: 'same-origin',
+                    });
+
+                    if (!response.ok) {
+                        return;
+                    }
+
+                    const payload = await response.json();
+                    updateBadge(Number(payload.unread_count || 0));
+                    announceNotifications(collectFreshNotifications(payload.notifications || []));
+                } catch (error) {
+                    // Ignore polling errors on the UI.
+                } finally {
+                    pollInFlight = false;
+                }
+            }
+
+            setTimeout(pollAdminNotifications, 4000);
+            setInterval(pollAdminNotifications, 45000);
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) {
+                    pollAdminNotifications();
+                }
             });
-        });
+        })();
+        @endif    </script>
+    --}}
+
+    <script>
+        window.adminLayoutConfig = {
+            sidebarBreakpoint: 991.98,
+            toast: {
+                labels: {
+                    success: @json('Thành công'),
+                    error: @json('Lỗi'),
+                    warning: @json('Lưu ý'),
+                    info: @json('Thông tin'),
+                },
+                closeLabel: @json('Đóng thông báo'),
+            },
+            alerts: {
+                showWelcomeScreen: @json((bool) session('show_welcome_screen', false)),
+                welcomeMessage: @json(session('welcome_message')),
+                successModal: @json(session('success_modal')),
+                warningModal: @json(session('warning_modal')),
+                errorModal: @json(session('error_modal')),
+                successMessage: @json(session('success')),
+                errorMessage: @json(session('error')),
+                warningMessage: @json(session('warning')),
+                successTitle: @json(__('admin_layout.alerts.success_title')),
+                errorTitle: @json(__('admin_layout.alerts.error_title')),
+                noticeTitle: @json(__('admin_layout.alerts.notice_title')),
+                confirmButtonText: @json(__('admin_layout.alerts.confirm')),
+            },
+            notifications: {
+                enabled: @json($adminNotificationsEnabled),
+                menuUrl: @json($adminNotificationsEnabled ? route('admin.tuition.notifications.menu') : null),
+                pollUrl: @json($adminNotificationsEnabled ? route('admin.tuition.notifications.poll') : null),
+                currentUrl: @json(url()->full()),
+                initialPollDelayMs: @json(6000),
+                pollIntervalMs: @json(90000),
+                foregroundPollGraceMs: @json(15000),
+                eagerMenuBoot: @json(false),
+                menuLoadingLabel: @json('Đang tải thông báo quản trị...'),
+                menuErrorLabel: @json('Không tải được danh sách thông báo. Vui lòng mở lại chuông thông báo để thử lại.'),
+                messages: {
+                    paymentTransferMultipleTitleTemplate: @json('Có {count} giao dịch chuyển khoản mới'),
+                    paymentTransferMultipleMessage: @json('Mở chuông thông báo hoặc trang giao dịch để kiểm tra và đối soát.'),
+                    paymentTransferSingleTitleFallback: @json('Có giao dịch chuyển khoản mới'),
+                    paymentTransferSingleMessageFallback: @json('Hệ thống vừa ghi nhận một giao dịch chuyển khoản mới.'),
+                    feeNoticeSummaryTitle: @json('Kết quả gửi email đã cập nhật'),
+                    feeNoticeSentLabel: @json('email gửi thành công'),
+                    feeNoticeFailedLabel: @json('email gửi thất bại'),
+                    feeNoticeSkippedLabel: @json('email bị bỏ qua'),
+                    notificationTitleFallback: @json('Thông báo quản trị'),
+                    notificationMessageFallback: @json('Bạn có một thông báo mới.'),
+                },
+            },
+        };
     </script>
+    <script src="{{ asset('js/admin-layout.js') }}?v=4" defer></script>
+    <script src="{{ asset('js/preferences-controls.js') }}?v=1" defer></script>
 
     @stack('scripts')
 </body>

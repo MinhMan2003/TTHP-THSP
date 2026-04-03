@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'facebook' => [
+        'messenger_page' => env('FACEBOOK_MESSENGER_PAGE'),
+    ],
+
 ];

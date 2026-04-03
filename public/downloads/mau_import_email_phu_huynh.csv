@@ -1,0 +1,3 @@
+# HUONG DAN: dien email moi vao cot new_parent_email. Co the dien them new_parent_phone va notes neu can.
+student_code,fullname,school_level,grade,class_name,parent_name,parent_phone,current_parent_email,new_parent_email,new_parent_phone,notes
+# TH25B005,Nguyen Van A,tieu_hoc,2,2A,Tran Thi B,0911000001,old-parent@example.com,new-parent@example.com,0988777666,Cap nhat email phu huynh

@@ -7,11 +7,14 @@ use Exception;
 
 class PayOSService
 {
+    protected int $requestTimeoutSeconds;
+
     protected $payOS;
 
     public function __construct()
     {
         $partnerCode = config('payos.partner_code');
+        $this->requestTimeoutSeconds = max(3, (int) config('payos.request_timeout', 8));
         
         if (!empty($partnerCode)) {
             $this->payOS = new PayOS(
@@ -42,8 +45,8 @@ class PayOSService
                 "orderCode" => $orderData['order_code'],
                 "amount" => $orderData['amount'],
                 "description" => $orderData['description'],
-                "returnUrl" => config('payos.return_url'),
-                "cancelUrl" => config('payos.cancel_url'),
+                "returnUrl" => $orderData['return_url'] ?? config('payos.return_url'),
+                "cancelUrl" => $orderData['cancel_url'] ?? config('payos.cancel_url'),
                 "items" => $orderData['items'] ?? null,
                 "buyerName" => $orderData['buyer_name'] ?? null,
                 "buyerEmail" => $orderData['buyer_email'] ?? null,
@@ -74,7 +77,7 @@ class PayOSService
     public function getPaymentInfo($orderCode)
     {
         try {
-            $response = $this->payOS->getPaymentLinkInformation($orderCode);
+            $response = $this->performPaymentInfoRequest($orderCode);
             return [
                 'success' => true,
                 'data' => $response
@@ -145,7 +148,7 @@ class PayOSService
             $this->payOS->confirmWebhook($url);
             return [
                 'success' => true,
-                'message' => 'Webhook confirmed successfully'
+                'message' => 'Đã xác nhận webhook thành công.'
             ];
         } catch (Exception $e) {
             return [
@@ -153,5 +156,46 @@ class PayOSService
                 'message' => $e->getMessage()
             ];
         }
+    }
+
+    protected function performPaymentInfoRequest(string|int $orderCode): array
+    {
+        $request = curl_init();
+
+        curl_setopt($request, CURLOPT_URL, 'https://api-merchant.payos.vn/v2/payment-requests/' . urlencode((string) $orderCode));
+        curl_setopt($request, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($request, CURLOPT_HTTPHEADER, [
+            'x-client-id: ' . config('payos.client_id'),
+            'x-api-key: ' . config('payos.api_key'),
+            'Content-Type: application/json',
+        ]);
+        curl_setopt($request, CURLOPT_CONNECTTIMEOUT, $this->requestTimeoutSeconds);
+        curl_setopt($request, CURLOPT_TIMEOUT, $this->requestTimeoutSeconds);
+
+        $rawResponse = curl_exec($request);
+
+        if ($rawResponse === false) {
+            $error = curl_error($request) ?: 'Không thể kết nối PayOS.';
+            curl_close($request);
+
+            throw new Exception($error);
+        }
+
+        $statusCode = (int) curl_getinfo($request, CURLINFO_HTTP_CODE);
+        curl_close($request);
+
+        $payload = json_decode((string) $rawResponse, true);
+
+        if (!is_array($payload)) {
+            throw new Exception('PayOS trả về dữ liệu không hợp lệ.');
+        }
+
+        if (($payload['code'] ?? null) === '00' && isset($payload['data']) && is_array($payload['data'])) {
+            return $payload['data'];
+        }
+
+        $message = $payload['desc'] ?? $payload['message'] ?? ('PayOS request failed with HTTP ' . $statusCode . '.');
+
+        throw new Exception((string) $message);
     }
 }

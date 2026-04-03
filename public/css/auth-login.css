@@ -1,0 +1,80 @@
+    .auth-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+        padding: 0.22rem;
+        border-radius: 999px;
+        background: rgba(47, 128, 195, 0.08);
+    }
+    .auth-tabs .nav-item {
+        min-width: 0;
+        margin: 0;
+    }
+    .auth-tabs .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.5rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        line-height: 1.25;
+        text-align: center;
+        color: var(--text-muted);
+        border: 1px solid var(--surface-border);
+        background: var(--surface-soft);
+    }
+    .auth-tab-label--compact {
+        display: none;
+    }
+    .auth-tabs .nav-link.active {
+        background: var(--primary-color);
+        color: #fff;
+        border-color: var(--primary-color);
+    }
+    .auth-tabs .nav-link:not(.active):hover {
+        color: var(--text-dark);
+        background: var(--surface-soft-hover);
+    }
+    @media (max-width: 480px) {
+        .auth-tabs {
+            gap: 0.28rem;
+            padding: 0.18rem;
+        }
+        .auth-tabs .nav-link {
+            min-height: 2.2rem;
+            padding: 0.45rem 0.55rem;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+        .auth-tab-label--full {
+            display: none;
+        }
+        .auth-tab-label--compact {
+            display: inline;
+        }
+    }
+    .auth-forgot-wrap {
+        display: grid;
+        justify-items: center;
+        gap: 0.3rem;
+        margin-top: 0.85rem;
+        text-align: center;
+    }
+    .auth-link--forgot {
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .auth-link--forgot:hover {
+        text-decoration: underline;
+    }
+    .auth-forgot-note {
+        color: var(--text-muted);
+        font-size: 0.84rem;
+        line-height: 1.45;
+    }
+    .auth-footnote-panel {
+        border-color: var(--surface-border);
+        color: var(--text-dark-2);
+    }

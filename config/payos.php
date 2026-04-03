@@ -11,10 +11,10 @@ return [
     |
     */
 
-    'client_id' => env('PAYOS_CLIENT_ID', ''),
-    'api_key' => env('PAYOS_API_KEY', ''),
-    'checksum_key' => env('PAYOS_CHECKSUM_KEY', ''),
-    'partner_code' => env('PAYOS_PARTNER_CODE', null), // Optional
+    'client_id' => env('PAYOS_CLIENT_ID'),
+    'api_key' => env('PAYOS_API_KEY'),
+    'checksum_key' => env('PAYOS_CHECKSUM_KEY'),
+    'partner_code' => env('PAYOS_PARTNER_CODE', null),
 
     /*
     |--------------------------------------------------------------------------
@@ -24,9 +24,10 @@ return [
     | These URLs are used by PayOS for redirecting users after payment
     |
     */
-    'return_url' => env('PAYOS_RETURN_URL', env('APP_URL') . '/payment/success'),
-    'cancel_url' => env('PAYOS_CANCEL_URL', env('APP_URL') . '/payment/cancel'),
-    'webhook_url' => env('PAYOS_WEBHOOK_URL', env('APP_URL') . '/payment/webhook'),
+    'return_url' => env('PAYOS_RETURN_URL', env('APP_URL') . '/payos/return'),
+    'cancel_url' => env('PAYOS_CANCEL_URL', env('APP_URL') . '/dong-hoc-phi'),
+    'webhook_url' => env('PAYOS_WEBHOOK_URL', env('APP_URL') . '/payos/webhook'),
+    'request_timeout' => env('PAYOS_REQUEST_TIMEOUT', 8),
 
     /*
     |--------------------------------------------------------------------------
@@ -36,5 +37,5 @@ return [
     | This option determines whether PayOS is in sandbox mode or live mode
     |
     */
-    'sandbox' => env('PAYOS_SANDBOX', true),
+    'sandbox' => env('PAYOS_SANDBOX', false),
 ];

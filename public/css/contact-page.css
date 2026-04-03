@@ -1,0 +1,59 @@
+    .contact-page {
+        gap: 1.5rem;
+    }
+
+    .contact-page .hero-actions {
+        gap: 0.75rem;
+    }
+
+    .contact-schedule-card,
+    .contact-help-card,
+    .contact-channel-card {
+        display: grid;
+        gap: 0.9rem;
+    }
+
+    .contact-page .soft-pill {
+        align-items: start;
+        line-height: 1.6;
+    }
+
+    .contact-channel-card {
+        padding: 1rem;
+    }
+
+    .contact-channel-card__header {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.9rem;
+        align-items: start;
+    }
+
+    .contact-channel-card h3 {
+        margin: 0 0 0.35rem;
+        color: var(--content-text);
+        font-size: 1.08rem;
+        font-weight: 800;
+    }
+
+    .contact-channel-card p {
+        margin: 0;
+        color: var(--content-muted);
+        line-height: 1.75;
+    }
+
+    @media (max-width: 767px) {
+        .contact-page .hero-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .contact-page .hero-actions a {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .contact-channel-card__header {
+            grid-template-columns: 1fr;
+        }
+    }

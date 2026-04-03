@@ -1,0 +1,5 @@
+# HUONG DAN: giu nguyen dong tieu de ben duoi, moi thong tin nam o mot cot rieng.
+# COT BAT BUOC: student_code, fullname, school_level, grade, class_name
+# GIA TRI HOP LE: school_level = mam_non|tieu_hoc|thcs|thpt ; enrollment_status = studying|on_leave|graduated|dropped_out ; tuition_policy = standard|discount|scholarship|exempt
+student_code,fullname,birthdate,gender,school_level,grade,class_name,cohort,email,phone,parent_name,parent_phone,parent_email,address,enrollment_status,tuition_policy,tuition_exemption_category,tuition_discount_percent,tuition_discount_amount,tuition_policy_note,portal_password
+__sample__,Tran Thanh Nhu,27072019,Nu,tieu_hoc,1,1B,2025-2026,hocsinh@example.com,0911000001,Tran Minh Hung,0831000001,phuhuynh@example.com,Khom 1 Phuong 1 TP Tra Vinh,studying,standard,,0,0,Thay __sample__ bang ma that nhu TH25B005,27072019

@@ -9,9 +9,34 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
+    protected function allowedRoleKeys(): array
+    {
+        return array_keys(User::assignableRoles());
+    }
+
+    protected function allowedRoles(): string
+    {
+        return implode(',', $this->allowedRoleKeys());
+    }
+
+    protected function internalUsersQuery()
+    {
+        return User::query()->whereIn('role', $this->allowedRoleKeys());
+    }
+
+    protected function ensureManageableUser(User $user): User
+    {
+        abort_unless(in_array($user->role, $this->allowedRoleKeys(), true), 404);
+
+        return $user;
+    }
+
     public function index()
     {
-        $users = User::latest()->paginate(15);
+        $users = $this->internalUsersQuery()
+            ->latest()
+            ->paginate(15);
+
         return view('admin.users.index', compact('users'));
     }
 
@@ -24,32 +49,47 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|max:100',
-            'email' => 'required|email|max:150|unique:users',
-            'password' => 'required|min:8|confirmed',
-            'role' => 'required|in:admin,instructor,student',
+            'email' => ['required', 'string', 'max:150', 'regex:/^[A-Za-z0-9._-]+(?:@[A-Za-z0-9.-]+\.[A-Za-z]{2,})?$/', 'unique:users,email'],
+            'recovery_email' => 'nullable|email|max:150|unique:users,recovery_email',
+            'password' => 'required|min:6|confirmed',
+            'role' => 'required|in:' . $this->allowedRoles(),
         ]);
 
+        $validated['email'] = trim(mb_strtolower((string) $validated['email']));
+        $validated['recovery_email'] = filled($validated['recovery_email'] ?? null)
+            ? trim(mb_strtolower((string) $validated['recovery_email']))
+            : null;
         $validated['password'] = Hash::make($validated['password']);
 
         User::create($validated);
 
         return redirect()->route('admin.users.index')
-            ->with('swal_success', 'Người dùng đã được tạo thành công!');
+            ->with('swal_success', 'Người dùng đã được tạo thành công.');
     }
 
     public function edit(User $user)
     {
+        $this->ensureManageableUser($user);
+
         return view('admin.users.edit', compact('user'));
     }
 
     public function update(Request $request, User $user)
     {
+        $this->ensureManageableUser($user);
+
         $validated = $request->validate([
             'name' => 'required|max:100',
-            'email' => 'required|email|max:150|unique:users,email,' . $user->id,
-            'password' => 'nullable|min:8|confirmed',
-            'role' => 'required|in:admin,instructor,student',
+            'email' => ['required', 'string', 'max:150', 'regex:/^[A-Za-z0-9._-]+(?:@[A-Za-z0-9.-]+\.[A-Za-z]{2,})?$/', 'unique:users,email,' . $user->id],
+            'recovery_email' => 'nullable|email|max:150|unique:users,recovery_email,' . $user->id,
+            'password' => 'nullable|min:6|confirmed',
+            'role' => 'required|in:' . $this->allowedRoles(),
         ]);
+
+        $validated['email'] = trim(mb_strtolower((string) $validated['email']));
+        $validated['recovery_email'] = filled($validated['recovery_email'] ?? null)
+            ? trim(mb_strtolower((string) $validated['recovery_email']))
+            : null;
 
         if (!empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
@@ -60,32 +100,21 @@ class UserController extends Controller
         $user->update($validated);
 
         return redirect()->route('admin.users.index')
-            ->with('swal_success', 'Người dùng đã được cập nhật thành công!');
+            ->with('swal_success', 'Người dùng đã được cập nhật thành công.');
     }
 
     public function destroy(User $user)
     {
-        // Check if user has orders
-        if ($user->orders()->exists()) {
-            return redirect()->route('admin.users.index')
-                ->with('swal_error', 'Không thể xóa người dùng này vì còn đơn hàng liên quan. Vui lòng xóa các đơn hàng trước.');
-        }
+        $this->ensureManageableUser($user);
 
-        // Check if user has course enrollments
-        if ($user->courseEnrollments()->exists()) {
+        if ((int) auth()->id() === (int) $user->id) {
             return redirect()->route('admin.users.index')
-                ->with('swal_error', 'Không thể xóa người dùng này vì đang tham gia khóa học. Vui lòng hủy đăng ký khóa học trước.');
-        }
-
-        // Check if user is an instructor with courses
-        if ($user->role === 'instructor' && $user->courses()->exists()) {
-            return redirect()->route('admin.users.index')
-                ->with('swal_error', 'Không thể xóa giảng viên này vì đang có khóa học. Vui lòng chuyển khóa học cho giảng viên khác trước.');
+                ->with('swal_error', 'Không thể xóa chính tài khoản đang đăng nhập.');
         }
 
         $user->delete();
 
         return redirect()->route('admin.users.index')
-            ->with('swal_success', 'Người dùng đã được xóa thành công!');
+            ->with('swal_success', 'Người dùng đã được xóa thành công.');
     }
 }

@@ -1,0 +1,29 @@
+    .confirm-hero,.confirm-card{background:#fff;border:1px solid #dbe2ea;border-radius:18px}
+    .confirm-hero{padding:1.25rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .confirm-eyebrow{display:inline-flex;padding:.24rem .65rem;border-radius:999px;background:#e8f1ff;color:#1d4ed8;font-size:.75rem;font-weight:800;text-transform:uppercase}
+    .confirm-hero h1,.confirm-card__head h2{margin:.45rem 0 0;color:#1f2937;font-weight:800}
+    .confirm-hero p,.confirm-expire span,.confirm-payer span,.confirm-group__head span,.confirm-fee-item span,.confirm-summary span{color:#64748b}
+    .confirm-expire{min-width:200px;padding:1rem;border-radius:14px;background:#f8fbff;text-align:right}
+    .confirm-expire strong,.confirm-payer__amount,.confirm-group__head strong,.confirm-fee-item strong,.confirm-summary strong{display:block;color:#1f2937}
+    .confirm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-bottom:1rem}
+    .confirm-stats article{padding:1rem;border:1px solid #dbe2ea;border-radius:14px;background:#fff}
+    .confirm-stats span{display:block;color:#64748b;font-size:.82rem}
+    .confirm-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:1rem}
+    .confirm-card{padding:1.25rem}
+    .confirm-card__head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .confirm-card__head span{color:#64748b;font-weight:700}
+    .confirm-payer{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1rem;border:1px solid #dbe2ea;border-radius:14px;background:#f8fbff;margin-bottom:1rem}
+    .confirm-payer strong{display:block}
+    .confirm-payer__amount{font-size:1.2rem;color:#1d4ed8}
+    .confirm-group-list{display:grid;gap:1rem}
+    .confirm-group{padding:1rem;border:1px solid #dbe2ea;border-radius:16px;background:#fbfdff}
+    .confirm-group__head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.85rem}
+    .confirm-fee-list{display:grid;gap:.65rem}
+    .confirm-fee-item{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.85rem .95rem;border:1px solid #dbe2ea;border-radius:12px;background:#fff}
+    .confirm-card--side{position:sticky;top:1rem}
+    .confirm-summary{display:grid;gap:.75rem}
+    .confirm-summary>div{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.95rem 1rem;border-radius:14px;background:#f8fbff}
+    .confirm-summary>div.is-highlight{background:#eff6ff}
+    .confirm-actions{display:grid;gap:.75rem;margin-top:1rem}
+    @media (max-width:991px){.confirm-stats,.confirm-layout{grid-template-columns:1fr}.confirm-card--side{position:static}}
+    @media (max-width:767px){.confirm-hero,.confirm-payer,.confirm-group__head,.confirm-fee-item,.confirm-summary>div{flex-direction:column;align-items:flex-start}.confirm-expire{width:100%;text-align:left}.confirm-actions .btn{width:100%}}

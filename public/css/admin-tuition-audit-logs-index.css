@@ -1,0 +1,671 @@
+.audit-log-table {
+    table-layout: auto;
+    min-width: 1180px;
+}
+
+.audit-log-table th {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.audit-log-table td {
+    vertical-align: top;
+    padding-top: 1.15rem;
+    padding-bottom: 1.15rem;
+}
+
+.audit-log-table td,
+.audit-log-table th {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.audit-log-cell-muted {
+    color: #6c7d95;
+}
+
+.audit-log-stt-column {
+    width: 86px;
+    min-width: 86px;
+    text-align: center;
+}
+
+.audit-log-index-badge {
+    display: grid;
+    justify-items: center;
+    gap: 0.18rem;
+    padding: 0.58rem 0.45rem;
+    border: 1px solid #d9e7fb;
+    border-radius: 0.95rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+}
+
+.audit-log-index-number {
+    font-size: 1.15rem;
+    line-height: 1;
+    font-weight: 800;
+    color: #1e4f86;
+}
+
+.audit-log-index-meta {
+    font-size: 0.7rem;
+    line-height: 1.15;
+    color: #6c7d95;
+    text-align: center;
+    word-break: break-word;
+}
+
+.audit-log-time {
+    display: grid;
+    gap: 0.18rem;
+    line-height: 1.15;
+}
+
+.audit-log-time-date {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #1f3f67;
+}
+
+.audit-log-time-clock {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #365b8a;
+}
+
+.audit-log-primary {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #1d3558;
+}
+
+.audit-log-secondary {
+    display: block;
+    margin-top: 0.22rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #6c7d95;
+}
+
+.audit-log-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+    margin-top: 0.7rem;
+}
+
+.audit-log-code {
+    display: inline-flex;
+    max-width: 100%;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    background: #f3f7ff;
+    color: #5272a3;
+    font-size: 0.75rem;
+    line-height: 1.2;
+}
+
+.audit-log-summary-list {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.audit-log-summary-item {
+    display: grid;
+    gap: 0.16rem;
+    padding: 0.45rem 0.6rem;
+    border-left: 3px solid #d8e6fb;
+    border-radius: 0.72rem;
+    background: #f8fbff;
+}
+
+.audit-log-summary-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d84a7;
+}
+
+.audit-log-summary-value {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #244f82;
+    word-break: break-word;
+}
+
+.audit-log-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.audit-log-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1d65ff;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.audit-log-detail-panel {
+    margin: 0 1.25rem 1.25rem;
+    padding: 1rem;
+    border: 1px solid #dbe7fb;
+    border-radius: 1.1rem;
+    background: linear-gradient(180deg, #fbfdff 0%, #f5f9ff 100%);
+}
+
+.audit-log-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.audit-log-detail-card {
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid #d7e5fb;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.audit-log-detail-card h6 {
+    margin-bottom: 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6d84a7;
+}
+
+.audit-log-meta-list {
+    display: grid;
+    gap: 0.55rem;
+}
+
+.audit-log-meta-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed #e3ecfb;
+}
+
+.audit-log-meta-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.audit-log-meta-label {
+    flex: 0 0 42%;
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: #6d84a7;
+}
+
+.audit-log-meta-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: right;
+    color: #203c61;
+    word-break: break-word;
+}
+
+.audit-log-context-list {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.audit-log-context-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    padding: 0.38rem 0.7rem;
+    border-radius: 999px;
+    background: #eef5ff;
+    color: #446790;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.audit-log-agent {
+    margin-top: 0.8rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: 0.9rem;
+    background: #f8fbff;
+    border: 1px solid #dce8fb;
+    color: #587290;
+    font-size: 0.82rem;
+    word-break: break-word;
+}
+
+.audit-log-empty {
+    min-width: 140px;
+    padding: 0.85rem;
+    border: 1px dashed #d6e3f8;
+    border-radius: 0.95rem;
+    text-align: center;
+    color: #7a8aa2;
+    background: #fbfdff;
+}
+
+.audit-log-header-note {
+    max-width: 520px;
+}
+
+.audit-log-overview-card .card-body {
+    padding: 1rem 1.05rem;
+}
+
+.audit-log-overview-card .display-6 {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.audit-log-filter-card .card-body {
+    padding: 1rem 1.1rem;
+}
+
+.audit-log-filter-form .form-label {
+    margin-bottom: 0.38rem;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6d84a7;
+}
+
+.audit-log-filter-form .form-control,
+.audit-log-filter-form .form-select,
+.audit-log-filter-form .btn {
+    min-height: 42px;
+}
+
+.audit-log-list-header {
+    padding: 0.95rem 1.1rem;
+}
+
+@media (max-width: 1399.98px) {
+    .audit-log-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    .audit-log-table {
+        min-width: 1200px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .audit-log-overview-row {
+        --bs-gutter-x: 0.75rem;
+        --bs-gutter-y: 0.75rem;
+    }
+
+    .audit-log-overview-card .card-body {
+        padding: 0.78rem 0.82rem;
+    }
+
+    .audit-log-overview-card .display-6 {
+        font-size: 1.42rem;
+    }
+
+    .audit-log-overview-card .small.text-muted.text-uppercase {
+        font-size: 0.67rem;
+        margin-bottom: 0.24rem !important;
+    }
+
+    .audit-log-overview-card .text-muted.small:last-child {
+        font-size: 0.74rem;
+        line-height: 1.35;
+    }
+
+    .audit-log-filter-card .card-body {
+        padding: 0.82rem;
+    }
+
+    .audit-log-filter-form {
+        --bs-gutter-x: 0.6rem;
+        --bs-gutter-y: 0.65rem;
+    }
+
+    .audit-log-filter-form .form-label {
+        margin-bottom: 0.28rem;
+        font-size: 0.68rem;
+    }
+
+    .audit-log-filter-form .form-control,
+    .audit-log-filter-form .form-select,
+    .audit-log-filter-form .btn {
+        min-height: 38px;
+        font-size: 0.88rem;
+    }
+
+    .audit-log-list-header {
+        padding: 0.8rem 0.9rem;
+    }
+
+    .audit-log-list-header h6 {
+        font-size: 1rem;
+    }
+
+    .audit-log-header-note {
+        font-size: 0.78rem;
+        line-height: 1.35;
+    }
+
+    .audit-log-table {
+        min-width: 0;
+        table-layout: auto;
+    }
+
+    .audit-log-table thead {
+        display: none;
+    }
+
+    .audit-log-table,
+    .audit-log-table tbody,
+    .audit-log-table tr,
+    .audit-log-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .audit-log-row {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr);
+        grid-template-areas:
+            "index time"
+            "actor action"
+            "subject subject"
+            "description description"
+            "data data"
+            "context context";
+        gap: 0.55rem;
+        margin: 0.65rem;
+        padding: 0.65rem;
+        border: 1px solid #dbe7fb;
+        border-radius: 1.05rem;
+        background: #fff;
+        box-shadow: 0 12px 28px rgba(36, 79, 130, 0.08);
+    }
+
+    .audit-log-row > td {
+        min-width: 0;
+        padding: 0.56rem 0.6rem;
+        border: 1px solid #e2ebfb;
+        border-radius: 0.82rem;
+        background: #f9fbff;
+    }
+
+    .audit-log-row > td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.28rem;
+        font-size: 0.67rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #6d84a7;
+    }
+
+    .audit-log-row > td:nth-child(1) { grid-area: index; }
+    .audit-log-row > td:nth-child(2) { grid-area: time; }
+    .audit-log-row > td:nth-child(3) { grid-area: actor; }
+    .audit-log-row > td:nth-child(4) { grid-area: action; }
+    .audit-log-row > td:nth-child(5) { grid-area: subject; }
+    .audit-log-row > td:nth-child(6) { grid-area: description; }
+    .audit-log-row > td:nth-child(7) { grid-area: data; }
+    .audit-log-row > td:nth-child(8) { grid-area: context; }
+
+    .audit-log-row > td[data-label="Mô tả"],
+    .audit-log-row > td[data-label="Dữ liệu"],
+    .audit-log-row > td[data-label="Ngữ cảnh"] {
+        grid-column: 1 / -1;
+    }
+
+    .audit-log-row > td[data-label="STT"] {
+        text-align: center;
+    }
+
+    .audit-log-row > td[data-label="STT"]::before {
+        text-align: center;
+    }
+
+    .audit-log-row > td[data-label="Thời gian"] .audit-log-cell-muted {
+        display: none;
+    }
+
+    .audit-log-row > td[data-label="STT"],
+    .audit-log-row > td[data-label="Thời gian"] {
+        min-height: 78px;
+    }
+
+    .audit-log-row > td[data-label="Người thao tác"],
+    .audit-log-row > td[data-label="Hành động"] {
+        min-height: 96px;
+    }
+
+    .audit-log-row > td:nth-child(6),
+    .audit-log-row > td:nth-child(7),
+    .audit-log-row > td:nth-child(8) {
+        grid-column: 1 / -1;
+    }
+
+    .audit-log-row > td:nth-child(1) {
+        text-align: center;
+        padding: 0.5rem 0.35rem;
+    }
+
+    .audit-log-row > td:nth-child(1)::before {
+        text-align: center;
+        margin-bottom: 0.18rem;
+    }
+
+    .audit-log-row > td:nth-child(2) .audit-log-cell-muted {
+        display: none;
+    }
+
+    .audit-log-row > td:nth-child(1),
+    .audit-log-row > td:nth-child(2) {
+        min-height: 72px;
+    }
+
+    .audit-log-row > td:nth-child(3),
+    .audit-log-row > td:nth-child(4) {
+        min-height: 86px;
+    }
+
+    .audit-log-detail-row {
+        margin-top: -0.35rem;
+    }
+
+    .audit-log-detail-row > td {
+        padding: 0;
+        border: none;
+    }
+
+    .audit-log-time {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.2rem 0.45rem;
+    }
+
+    .audit-log-time-date {
+        font-size: 0.92rem;
+    }
+
+    .audit-log-time-clock {
+        font-size: 0.8rem;
+    }
+
+    .audit-log-primary {
+        font-size: 0.92rem;
+        line-height: 1.28;
+    }
+
+    .audit-log-secondary {
+        margin-top: 0.12rem;
+        font-size: 0.79rem;
+        line-height: 1.35;
+    }
+
+    .audit-log-summary-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(82px, 1fr));
+        gap: 0.36rem;
+    }
+
+    .audit-log-summary-item {
+        min-width: 0;
+        padding: 0.38rem 0.46rem;
+    }
+
+    .audit-log-context-list {
+        display: flex;
+        gap: 0.36rem;
+        flex-wrap: wrap;
+    }
+
+    .audit-log-context-chip {
+        justify-content: center;
+        flex: 0 1 auto;
+        white-space: nowrap;
+        font-size: 0.72rem;
+        padding: 0.3rem 0.48rem;
+        text-align: center;
+    }
+
+    .audit-log-pill-row {
+        gap: 0.3rem;
+        margin-top: 0.45rem;
+    }
+
+    .audit-log-row > td[data-label="Người thao tác"] .audit-log-primary,
+    .audit-log-row > td[data-label="Đối tượng"] .audit-log-primary,
+    .audit-log-row > td[data-label="Hành động"] .audit-log-primary {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .audit-log-row > td[data-label="Người thao tác"] .audit-log-secondary,
+    .audit-log-row > td[data-label="Đối tượng"] .audit-log-secondary {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .audit-log-row > td:nth-child(3) .audit-log-primary,
+    .audit-log-row > td:nth-child(4) .audit-log-primary,
+    .audit-log-row > td:nth-child(5) .audit-log-primary {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .audit-log-row > td:nth-child(3) .audit-log-secondary,
+    .audit-log-row > td:nth-child(5) .audit-log-secondary {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .audit-log-link {
+        margin-top: 0.42rem;
+        font-size: 0.82rem;
+    }
+
+    .audit-log-index-badge {
+        min-height: 0;
+        padding: 0.35rem 0.3rem;
+    }
+
+    .audit-log-index-number {
+        font-size: 0.96rem;
+    }
+
+    .audit-log-index-meta {
+        font-size: 0.63rem;
+    }
+
+    .audit-log-meta-item {
+        display: grid;
+        gap: 0.2rem;
+    }
+
+    .audit-log-meta-label,
+    .audit-log-meta-value {
+        flex: none;
+        text-align: left;
+    }
+
+    .audit-log-detail-panel {
+        margin: 0 0.85rem 0.85rem;
+        padding: 0.85rem;
+    }
+
+    .audit-log-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .audit-log-description {
+        -webkit-line-clamp: 2;
+    }
+}
+
+@media (max-width: 339.98px) {
+    .audit-log-row {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "index"
+            "time"
+            "actor"
+            "action"
+            "subject"
+            "description"
+            "data"
+            "context";
+        gap: 0.65rem;
+        margin: 0.6rem;
+        padding: 0.6rem;
+    }
+
+    .audit-log-row > td[data-label="Mô tả"],
+    .audit-log-row > td[data-label="Dữ liệu"],
+    .audit-log-row > td[data-label="Ngữ cảnh"] {
+        grid-column: auto;
+    }
+
+    .audit-log-summary-item {
+        min-width: 104px;
+    }
+
+    .audit-log-index-badge {
+        padding: 0.45rem 0.35rem;
+    }
+
+    .audit-log-header-note {
+        font-size: 0.74rem;
+    }
+}

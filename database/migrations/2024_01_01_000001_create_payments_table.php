@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('order_id')->index();
+            $table->unsignedBigInteger('order_id')->nullable()->index();
             $table->string('payment_method'); // PayOS, Bank Transfer, etc.
             $table->string('transaction_id')->nullable(); // PayOS transaction ID
             $table->string('order_code')->nullable(); // PayOS order code

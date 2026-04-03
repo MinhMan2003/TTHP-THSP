@@ -1,0 +1,497 @@
+.student-fees-page {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.student-fees-filter-card,
+.student-fees-table-card {
+    overflow: hidden;
+}
+
+.student-fees-filter-body {
+    padding: 1.35rem 1.35rem 1.1rem;
+}
+
+.student-fees-filter-form {
+    margin: 0;
+}
+
+.student-fees-label {
+    margin-bottom: 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--content-muted);
+}
+
+.student-fees-input {
+    min-height: 2.95rem;
+}
+
+.student-fees-submit-btn,
+.student-fees-reset-btn {
+    min-height: 2.95rem;
+}
+
+.student-fees-table-header {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 250, 253, 0.98) 100%);
+}
+
+.student-fees-table-note,
+.student-fees-meta {
+    color: var(--content-muted);
+}
+
+.student-fees-table-title {
+    color: var(--content-text);
+}
+
+.student-fees-table thead th {
+    white-space: nowrap;
+}
+
+.student-fees-table tbody tr {
+    transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.student-fees-table tbody tr:hover {
+    transform: translateY(-1px);
+}
+
+.student-fees-group-row > td {
+    background: rgba(248, 251, 255, 0.92);
+    border-bottom-color: rgba(47, 128, 195, 0.12);
+}
+
+.student-fees-detail-row > td {
+    background: transparent;
+}
+
+.student-fees-group-toggle {
+    min-width: 8.75rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.student-fees-group-action-btn {
+    min-width: 7.25rem;
+    height: 2.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+.student-fees-group-panel {
+    padding: 1rem 1.25rem 1.25rem;
+    background: rgba(247, 250, 253, 0.94);
+    border-top: 1px solid rgba(47, 128, 195, 0.1);
+}
+
+.student-fees-group-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    font-size: 0.92rem;
+    color: var(--content-muted);
+}
+
+.student-fees-nested-table {
+    --bs-table-bg: transparent;
+}
+
+.student-fees-nested-table thead th {
+    white-space: nowrap;
+    font-size: 0.82rem;
+}
+
+.student-fees-amount {
+    color: var(--content-text);
+}
+
+.student-fees-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 6rem;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+}
+
+.student-fees-status-badge--paid {
+    color: #176e49;
+    background: rgba(47, 125, 83, 0.14);
+    border-color: rgba(47, 125, 83, 0.2);
+}
+
+.student-fees-status-badge--partial {
+    color: #b36a13;
+    background: rgba(210, 134, 47, 0.16);
+    border-color: rgba(210, 134, 47, 0.22);
+}
+
+.student-fees-status-badge--unpaid {
+    color: #ba3e55;
+    background: rgba(200, 93, 83, 0.14);
+    border-color: rgba(200, 93, 83, 0.2);
+}
+
+.student-fees-receipt-link {
+    font-weight: 700;
+}
+
+.student-fees-actions {
+    gap: 0.45rem !important;
+}
+
+.student-fees-action-btn {
+    width: 2.35rem;
+    height: 2.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 14px;
+}
+
+.student-fees-adjustment-summary {
+    padding: 0.9rem 1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(248, 250, 252, 0.92);
+}
+
+.student-fees-page .modal-content {
+    border: 1px solid var(--content-border);
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.student-fees-page .modal-header,
+.student-fees-page .modal-footer {
+    background: rgba(247, 251, 254, 0.86);
+    border-color: rgba(47, 128, 195, 0.1);
+}
+
+html[data-theme='dark'] .student-fees-filter-card,
+html[data-theme='dark'] .student-fees-table-card {
+    background:
+        linear-gradient(180deg, rgba(16, 31, 46, 0.98) 0%, rgba(10, 23, 35, 0.98) 100%);
+    border-color: rgba(123, 164, 198, 0.18);
+    box-shadow: 0 22px 34px rgba(2, 8, 16, 0.24);
+}
+
+html[data-theme='dark'] .student-fees-filter-card {
+    background:
+        radial-gradient(circle at top left, rgba(106, 176, 234, 0.08), transparent 26%),
+        linear-gradient(180deg, rgba(15, 30, 45, 0.98) 0%, rgba(9, 21, 32, 0.98) 100%);
+}
+
+html[data-theme='dark'] .student-fees-table-header {
+    background:
+        linear-gradient(180deg, rgba(19, 37, 55, 0.98) 0%, rgba(14, 28, 43, 0.98) 100%);
+    border-bottom-color: rgba(123, 164, 198, 0.12);
+}
+
+html[data-theme='dark'] .student-fees-label,
+html[data-theme='dark'] .student-fees-table-note,
+html[data-theme='dark'] .student-fees-meta {
+    color: #98aec3;
+}
+
+html[data-theme='dark'] .student-fees-table-title {
+    color: #f4f8fc;
+}
+
+html[data-theme='dark'] .student-fees-input,
+html[data-theme='dark'] .student-fees-page .modal-content .form-control,
+html[data-theme='dark'] .student-fees-page .modal-content .form-select {
+    background: rgba(21, 40, 60, 0.95);
+    border-color: rgba(123, 164, 198, 0.16);
+    color: #edf6ff;
+}
+
+html[data-theme='dark'] .student-fees-adjustment-summary {
+    background: rgba(18, 33, 49, 0.96);
+    border-color: rgba(123, 164, 198, 0.14);
+    color: #edf6ff;
+}
+
+html[data-theme='dark'] .student-fees-input::placeholder,
+html[data-theme='dark'] .student-fees-page .form-control::placeholder {
+    color: #7f97ad;
+}
+
+html[data-theme='dark'] .student-fees-input:focus,
+html[data-theme='dark'] .student-fees-page .modal-content .form-control:focus,
+html[data-theme='dark'] .student-fees-page .modal-content .form-select:focus {
+    border-color: rgba(106, 176, 234, 0.4);
+    box-shadow: 0 0 0 0.2rem rgba(106, 176, 234, 0.14);
+}
+
+html[data-theme='dark'] .student-fees-reset-btn {
+    background: rgba(14, 27, 40, 0.94);
+    border-color: rgba(123, 164, 198, 0.2);
+    color: #d9e8f5;
+}
+
+html[data-theme='dark'] .student-fees-reset-btn:hover {
+    background: rgba(22, 42, 63, 0.98);
+    border-color: rgba(123, 164, 198, 0.28);
+    color: #fff;
+}
+
+html[data-theme='dark'] .student-fees-table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(106, 176, 234, 0.04);
+    --bs-table-border-color: rgba(123, 164, 198, 0.1);
+}
+
+html[data-theme='dark'] .student-fees-group-row > td {
+    background: rgba(17, 34, 50, 0.92);
+    border-bottom-color: rgba(123, 164, 198, 0.12);
+}
+
+html[data-theme='dark'] .student-fees-group-panel {
+    background: rgba(13, 27, 41, 0.96);
+    border-top-color: rgba(123, 164, 198, 0.12);
+}
+
+html[data-theme='dark'] .student-fees-table thead th {
+    background: rgba(150, 185, 214, 0.04);
+    color: #aac1d5;
+    border-bottom-color: rgba(123, 164, 198, 0.12);
+}
+
+html[data-theme='dark'] .student-fees-table tbody td {
+    border-color: rgba(123, 164, 198, 0.08);
+}
+
+html[data-theme='dark'] .student-fees-amount {
+    color: #f1f7fd;
+}
+
+html[data-theme='dark'] .student-fees-status-badge--paid {
+    color: #8de0b4;
+    background: rgba(47, 125, 83, 0.22);
+    border-color: rgba(78, 192, 139, 0.28);
+}
+
+html[data-theme='dark'] .student-fees-status-badge--partial {
+    color: #ffd27f;
+    background: rgba(210, 134, 47, 0.2);
+    border-color: rgba(235, 185, 104, 0.28);
+}
+
+html[data-theme='dark'] .student-fees-status-badge--unpaid {
+    color: #ffb1b9;
+    background: rgba(200, 93, 83, 0.2);
+    border-color: rgba(241, 142, 132, 0.26);
+}
+
+html[data-theme='dark'] .student-fees-action-btn,
+html[data-theme='dark'] .student-fees-group-action-btn {
+    background: rgba(15, 31, 46, 0.92);
+    border-width: 1px;
+    box-shadow: none;
+}
+
+html[data-theme='dark'] .student-fees-action-btn:hover,
+html[data-theme='dark'] .student-fees-group-action-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme='dark'] .student-fees-page .modal-content {
+    background: linear-gradient(180deg, rgba(18, 33, 49, 0.99) 0%, rgba(10, 22, 34, 0.99) 100%);
+    border-color: rgba(123, 164, 198, 0.18);
+    color: #edf6ff;
+}
+
+html[data-theme='dark'] .student-fees-page .modal-header,
+html[data-theme='dark'] .student-fees-page .modal-footer {
+    background: rgba(15, 30, 45, 0.88);
+    border-color: rgba(123, 164, 198, 0.12);
+}
+
+html[data-theme='dark'] .student-fees-page .btn-light {
+    background: rgba(21, 40, 60, 0.96);
+    border-color: rgba(123, 164, 198, 0.16);
+    color: #edf6ff;
+}
+
+@media (max-width: 767.98px) {
+    .student-fees-filter-body {
+        padding: 0.95rem;
+    }
+
+    .student-fees-filter-form.row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        align-items: end;
+        margin: 0;
+    }
+
+    .student-fees-filter-form.row > .student-fees-filter-col {
+        width: auto;
+        padding: 0;
+        margin: 0;
+    }
+
+    .student-fees-filter-col--search {
+        grid-column: 1 / -1;
+    }
+
+    .student-fees-label {
+        margin-bottom: 0.35rem;
+        font-size: 0.72rem;
+        letter-spacing: 0.03em;
+    }
+
+    .student-fees-input,
+    .student-fees-submit-btn,
+    .student-fees-reset-btn {
+        min-height: 2.7rem;
+    }
+
+    .student-fees-input {
+        padding-inline: 0.75rem;
+        font-size: 0.94rem;
+    }
+
+    .student-fees-submit-btn,
+    .student-fees-reset-btn {
+        padding-inline: 0.85rem;
+    }
+
+    .student-fees-table-header {
+        padding: 1rem;
+        align-items: flex-start !important;
+    }
+
+    .student-fees-grouped-card > .card-body {
+        padding: 0.75rem;
+    }
+
+    .student-fees-grouped-card > .card-body > .table-responsive {
+        overflow: visible;
+    }
+
+    .student-fees-grouped-card .student-fees-table {
+        display: block;
+        min-width: 0 !important;
+    }
+
+    .student-fees-grouped-card .student-fees-table > thead {
+        display: none;
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody {
+        display: block;
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row {
+        display: block;
+        margin-bottom: 0.9rem;
+        padding: 1rem;
+        border: 1px solid rgba(47, 128, 195, 0.12);
+        border-radius: 20px;
+        background: rgba(248, 251, 255, 0.94);
+        box-shadow: 0 14px 26px rgba(57, 102, 143, 0.08);
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.85rem;
+        padding: 0.45rem 0;
+        border: 0;
+        text-align: right;
+        background: transparent;
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td::before {
+        flex: 0 0 42%;
+        text-align: left;
+        font-size: 0.73rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--content-muted);
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(1)::before { content: 'STT'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(2)::before { content: 'Học sinh'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(3)::before { content: 'Khoản thu'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(4)::before { content: 'Năm học'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(5)::before { content: 'Hạn gần nhất'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(6)::before { content: 'Tổng phải thu'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(7)::before { content: 'Đã đóng'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(8)::before { content: 'Còn lại'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(9)::before { content: 'Trạng thái'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(10)::before { content: 'Giao dịch gần nhất'; }
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:nth-child(11)::before { content: 'Thao tác'; }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:last-child {
+        display: block;
+        text-align: left;
+        padding-top: 0.85rem;
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row > td:last-child::before {
+        display: block;
+        margin-bottom: 0.55rem;
+    }
+
+    .student-fees-group-action-btn,
+    .student-fees-group-toggle {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-detail-row {
+        display: block;
+    }
+
+    .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-detail-row > td {
+        display: block;
+        padding: 0 0 0.85rem !important;
+        border: 0;
+    }
+
+    .student-fees-group-panel {
+        padding: 0.95rem;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .student-fees-group-summary {
+        display: grid;
+        gap: 0.45rem;
+    }
+
+    .student-fees-group-panel .table-responsive {
+        overflow-x: auto;
+    }
+
+    .student-fees-nested-table {
+        min-width: 760px;
+    }
+
+    html[data-theme='dark'] .student-fees-grouped-card .student-fees-table > tbody > tr.student-fees-group-row {
+        background: rgba(17, 34, 50, 0.94);
+        border-color: rgba(123, 164, 198, 0.12);
+        box-shadow: 0 16px 28px rgba(2, 8, 16, 0.22);
+    }
+}

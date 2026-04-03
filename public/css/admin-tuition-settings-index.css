@@ -1,0 +1,114 @@
+.settings-page {
+    --settings-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(247, 250, 252, 0.99) 100%);
+    --settings-surface-soft: linear-gradient(180deg, rgba(248, 251, 254, 0.98) 0%, rgba(241, 246, 251, 0.98) 100%);
+    --settings-border: rgba(47, 128, 195, 0.14);
+    --settings-border-strong: rgba(47, 128, 195, 0.22);
+    --settings-shadow: 0 22px 42px rgba(57, 102, 143, 0.09);
+    --settings-text: var(--content-text);
+    --settings-muted: var(--content-muted);
+}
+
+.settings-page .settings-card,
+.settings-page .settings-preview-box {
+    background: var(--settings-surface);
+    border: 1px solid var(--settings-border) !important;
+    box-shadow: var(--settings-shadow);
+}
+
+.settings-page .settings-card {
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+.settings-page .settings-preview-box {
+    border-radius: 18px;
+}
+
+.settings-page .card-header {
+    background: transparent !important;
+    border-color: var(--settings-border);
+}
+
+.settings-page .text-muted,
+.settings-page .form-text,
+.settings-page .form-label,
+.settings-page .card-header p,
+.settings-page .card-body ul,
+.settings-page .small {
+    color: var(--settings-muted) !important;
+}
+
+.settings-page .form-control,
+.settings-page .form-select,
+.settings-page textarea {
+    background: var(--settings-surface-soft);
+    border-color: var(--settings-border);
+    color: var(--settings-text);
+    box-shadow: none;
+}
+
+.settings-page .form-control:focus,
+.settings-page .form-select:focus,
+.settings-page textarea:focus {
+    background: var(--settings-surface-soft);
+    border-color: var(--settings-border-strong);
+    box-shadow: 0 0 0 0.24rem rgba(47, 128, 195, 0.12);
+    color: var(--settings-text);
+}
+
+.settings-page .template-preview {
+    white-space: pre-line;
+    line-height: 1.65;
+}
+
+.settings-page .placeholder-list {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.settings-page .placeholder-item {
+    padding: 0.75rem 0.9rem;
+    border-radius: 16px;
+    background: rgba(47, 128, 195, 0.06);
+    border: 1px solid rgba(47, 128, 195, 0.1);
+}
+
+.settings-page .placeholder-token {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(47, 128, 195, 0.12);
+    color: var(--primary-strong);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.settings-page .preview-section + .preview-section {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(47, 128, 195, 0.1);
+}
+
+.settings-page .signature-lines span {
+    display: block;
+}
+
+.settings-page .template-card + .template-card {
+    margin-top: 1.5rem;
+}
+
+html[data-theme='dark'] .settings-page {
+    --settings-surface: linear-gradient(180deg, rgba(18, 33, 49, 0.98) 0%, rgba(11, 24, 36, 0.98) 100%);
+    --settings-surface-soft: linear-gradient(180deg, rgba(16, 29, 42, 0.96) 0%, rgba(11, 22, 34, 0.96) 100%);
+    --settings-border: rgba(123, 164, 198, 0.16);
+    --settings-border-strong: rgba(123, 164, 198, 0.24);
+    --settings-shadow: 0 24px 46px rgba(1, 7, 13, 0.28);
+    --settings-text: #edf6ff;
+    --settings-muted: #b5c8da;
+}
+
+html[data-theme='dark'] .settings-page .settings-card,
+html[data-theme='dark'] .settings-page .settings-preview-box {
+    box-shadow: none;
+}
